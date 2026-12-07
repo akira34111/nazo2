@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8ec">
+    <meta name="description" content="こぎつねコンと森の動物たちと一緒に、5つの謎を解こう！">
+    <title>こぎつねコンと森の宝箱</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="こぎつねコンと森の宝箱 ホーム">
+          <span class="brand-icon" aria-hidden="true">🦊</span>
+          <span>もりのなぞとき</span>
+        </a>
+        <span class="header-note">あそびかた：こたえを入力しよう</span>
+      </header>
+
+      <section id="startScreen" class="screen start-screen" aria-labelledby="gameTitle">
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sparkle sparkle-one">✦</span>
+          <span class="hero-sparkle sparkle-two">✧</span>
+          <div class="hero-character">🦊</div>
+          <div class="hero-chest">🎁</div>
+          <span class="hero-leaf leaf-one">🍃</span>
+          <span class="hero-leaf leaf-two">🌼</span>
+        </div>
+        <p class="eyebrow">5つのなぞにチャレンジ！</p>
+        <h1 id="gameTitle">こぎつねコンと<br>森の宝箱</h1>
+        <p class="intro-copy">
+          森の奥で見つけた、ふしぎな宝箱。<br>
+          コンや森のなかまたちと謎を解いて、宝箱を開けよう！
+        </p>
+        <div class="start-details">
+          <span>🐾 ひとりでゆっくり遊べるよ</span>
+          <span>💡 困ったらヒントを見てね</span>
+        </div>
+        <button id="startButton" class="button button-primary start-button" type="button">
+          冒険をはじめる <span aria-hidden="true">→</span>
+        </button>
+        <p class="tiny-note">答えを入力して進む、無料のミニ謎解きです</p>
+      </section>
+
+      <section id="puzzleScreen" class="screen puzzle-screen" aria-labelledby="puzzleTitle" hidden>
+        <div class="progress-header">
+          <span id="progressLabel" class="progress-label">もんだい 1 / 5</span>
+          <span id="progressEmoji" class="progress-emoji" aria-hidden="true">🌱</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="謎解きの進み具合"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          aria-valuenow="0"
+        >
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="character-card">
+          <div id="characterAvatar" class="character-avatar" aria-hidden="true">🦊</div>
+          <div class="character-speech">
+            <p id="characterName" class="character-name">こぎつねのコン</p>
+            <p id="characterLine" class="character-line"></p>
+          </div>
+        </div>
+
+        <article class="puzzle-card">
+          <p id="puzzleCategory" class="puzzle-category"></p>
+          <h2 id="puzzleTitle" class="puzzle-title"></h2>
+          <p id="puzzlePrompt" class="puzzle-prompt"></p>
+          <div id="puzzleContent" class="puzzle-content"></div>
+
+          <div id="hintBox" class="hint-box" hidden>
+            <span class="hint-icon" aria-hidden="true">💡</span>
+            <p id="hintText"></p>
+          </div>
+
+          <form id="answerForm" class="answer-form">
+            <label for="answerInput">こたえを入力してね</label>
+            <div class="answer-controls">
+              <input
+                id="answerInput"
+                name="answer"
+                type="text"
+                placeholder="ここに入力"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+              >
+              <button class="button button-primary submit-button" type="submit">こたえる</button>
+            </div>
+          </form>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          <div class="puzzle-actions">
+            <button id="hintButton" class="button button-soft" type="button">💡 ヒントを見る (0/2)</button>
+            <button id="nextButton" class="button button-primary next-button" type="button" hidden>つぎへ進む →</button>
+          </div>
+        </article>
+        <button id="quitButton" class="text-button" type="button">タイトルにもどる</button>
+      </section>
+
+      <section id="clearScreen" class="screen clear-screen" aria-labelledby="clearTitle" hidden>
+        <div class="clear-art" aria-hidden="true">
+          <span class="clear-sparkle">✦</span>
+          <span class="clear-chest">🧰</span>
+          <span class="clear-animal">🦊</span>
+          <span class="clear-flower">🌼</span>
+        </div>
+        <p class="eyebrow">MISSION COMPLETE!</p>
+        <h1 id="clearTitle">宝箱が開いたよ！</h1>
+        <p class="clear-copy">
+          5つの謎、ぜんぶ正解！<br>
+          コンと森のなかまたちから、ありがとうのプレゼントだよ。
+        </p>
+        <div class="friend-row" aria-label="森のなかまたち">
+          <span>🦊</span><span>🦝</span><span>🐿️</span><span>🐰</span><span>🐻</span>
+        </div>
+        <button id="againButton" class="button button-primary start-button" type="button">もう一度あそぶ ↻</button>
+      </section>
+
+      <footer class="site-footer">
+        <span>🌿 こぎつねコンと森の宝箱 🌿</span>
+      </footer>
+    </main>
+  </body>
+</html>
